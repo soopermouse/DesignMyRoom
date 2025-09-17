@@ -3,3 +3,28 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+
+    api_analyze_room:
+        path: /api/analyze-room
+        controller: App\Controller\RoomController::analyzeRoom
+        methods: [ POST ]
+
+    api_designs:
+        path: /api/designs/{roomId}
+        controller: App\Controller\DesignController::getDesigns
+        methods: [ GET ]
+
+    api_suppliers_register:
+        path: /api/suppliers/register
+        controller: App\Controller\SupplierController::register
+        methods: [ POST ]
+
+    index:
+        path: /
+        controller: App\Controller\HomeController::index
+        methods: [ GET ]
+
+    dashboard:
+        path: /dashboard
+        controller: App\Controller\DashboardController::index
+        methods: [ GET ]

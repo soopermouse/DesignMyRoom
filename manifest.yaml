@@ -1,0 +1,11 @@
+applications:
+    - name: design-my-room
+      memory: 512M
+      instances: 1
+      path: .
+      buildpacks:
+          - php_buildpack
+      env:
+          DATABASE_URL: sqlsrv://user:pass@server.database.windows.net:1433/design_my_room
+          AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=https;AccountName=youraccount;AccountKey=yourkey
+          PYTHON_SERVICE_URL: https://your-python-service.azurewebsites.net

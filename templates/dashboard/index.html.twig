@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <h1>Your Dashboard</h1>
+    <form id="uploadForm" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="photo" class="form-label">Upload Room Photo</label>
+            <input type="file" class="form-control" id="photo" name="photo" accept="image/*" required>
+        </div>
+        <div class="mb-3">
+            <label for="dimensions" class="form-label">Dimensions (JSON)</label>
+            <input type="text" class="form-control" id="dimensions" name="dimensions" placeholder='{"length": 5, "width": 4, "height": 2.5}' required>
+        </div>
+        <button type="submit" class="btn btn-primary">Analyze Room</button>
+    </form>
+    <div id="designs"></div>
+
+    <script>
+        $('#uploadForm').submit(function(e) {
+            e.preventDefault();
+            var formData = new FormData(this);
+            $.ajax({
+                url: '{{ path('api_analyze_room') }}',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(data) {
+                    $('#designs').html('<h2>Designs for Room ' + data.roomId + '</h2>' +
+                        data.designs.map(d => `<div><img src="${d.renderingUrl}" width="200"><p>Cost: $${d.estimatedCost}</p></div>`).join(''));
+                },
+                error: function(xhr) {
+                    alert('Error: ' + xhr.responseJSON.error);
+                }
+            });
+        });
+    </script>
+{% endblock %}
